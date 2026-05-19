@@ -1,8 +1,14 @@
 # Mini GPT — AI Agent Builder
 
+> **Live demo:** <https://mini-gpt-lilac.vercel.app>
+> **Source:** <https://github.com/nitinmp13-new/mini_gpt>
+> **Design doc:** [`DESIGN.md`](./DESIGN.md)
+
 A ChatGPT-style agent builder where users sign in with Google, build their own AI agents with custom instructions, connect them to tools (GitHub, Notion, Slack, Gmail, Drive, Linear, Jira, Confluence, Teams), and give them skills (PR Reviewer, Code Search, Notion Search, Doc Q&A…). The agent can call its tools mid-chat — e.g. "Review https://github.com/owner/repo/pull/42" triggers the PR Reviewer skill, which fetches the diff via GitHub and streams a review back.
 
 Built for an interview case study. Stack chosen so the whole thing deploys free on Vercel + Supabase + Gemini.
+
+> Sign-in is gated by Google OAuth in **Testing** mode — to access the live demo, your email needs to be on the test-users allowlist. Reach out and I'll add you.
 
 ## What's in here
 
@@ -156,12 +162,18 @@ Open <http://localhost:3000>.
 
 ## Deploy to Vercel
 
-1. Push this repo to GitHub.
+1. Push this repo to your GitHub.
 2. <https://vercel.com/new> → import the repo.
-3. Add all env vars from `.env.example` in the Vercel project settings.
-4. Update Google OAuth redirect URI to include `https://<your-app>.vercel.app/api/auth/callback/google`.
-5. Set `NEXTAUTH_URL=https://<your-app>.vercel.app`.
-6. Deploy. After deploy, share the URL.
+3. **Environment Variables** section → click **Import .env** and upload a sanitized `.env` containing the 6 production-needed vars: `AUTH_SECRET`, `AUTH_GOOGLE_ID`, `AUTH_GOOGLE_SECRET`, `DATABASE_URL`, `GEMINI_API_KEY`, `CREDS_ENCRYPTION_KEY`. **Do NOT** upload `NEXTAUTH_URL` (Auth.js auto-detects from Vercel headers) or any local-only vars.
+4. Click **Deploy**. Build takes ~60–90s.
+5. After deploy, copy the assigned URL (e.g. `mini-gpt-xyz.vercel.app`).
+6. **Add the production URL to Google OAuth** (or sign-in will fail with `redirect_uri_mismatch`):
+   - <https://console.cloud.google.com/apis/credentials> → your OAuth client → Authorized redirect URIs → add `https://<your-app>.vercel.app/api/auth/callback/google`. Save.
+   - Also add `https://<your-app>.vercel.app` to Authorized JavaScript origins.
+7. **Add test users** under OAuth consent screen → Test users → add each reviewer's Gmail (the app is in External + Testing mode by default, so only allowlisted emails can sign in).
+8. Visit your URL, sign in, share.
+
+This project's own deploy is at <https://mini-gpt-lilac.vercel.app>.
 
 ## Project structure
 

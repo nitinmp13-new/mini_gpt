@@ -4,8 +4,8 @@
 
 **Author:** Nitin Arora
 **Status:** Working prototype — case study
-**Repository:** `mini_gpt/`
-**Live demo:** *(set after first Vercel deploy)*
+**Repository:** <https://github.com/nitinmp13-new/mini_gpt>
+**Live demo:** <https://mini-gpt-lilac.vercel.app>
 
 ---
 
@@ -457,6 +457,8 @@ This is bounded, transparent, and easy to debug — each tool call/result is pre
 
 ## 12. Deployment
 
+This project is live at **<https://mini-gpt-lilac.vercel.app>** (Vercel + Supabase + Gemini, all free-tier).
+
 ### Local development
 
 ```bash
@@ -466,24 +468,43 @@ npm run db:push                   # apply schema to Supabase
 npm run dev                       # http://localhost:3000
 ```
 
-### Production (Vercel free tier)
+### Production (Vercel)
 
-1. Push the repo to GitHub
-2. Import into Vercel
-3. Add all `.env.example` variables in Vercel project settings
-4. Add the prod URL `/api/auth/callback/google` to Google OAuth redirect URIs
-5. Deploy → share the URL
+1. Push the repo to GitHub.
+2. Import into <https://vercel.com/new>.
+3. **Environment Variables** → click **Import .env** and upload a file containing only the 6 production-needed vars: `AUTH_SECRET`, `AUTH_GOOGLE_ID`, `AUTH_GOOGLE_SECRET`, `DATABASE_URL`, `GEMINI_API_KEY`, `CREDS_ENCRYPTION_KEY`. Do NOT upload `NEXTAUTH_URL` (Auth.js v5 auto-detects from Vercel headers) or `GITHUB_TOKEN` (laptop-only).
+4. Click **Deploy** — build takes ~60–90s.
+5. Add the assigned URL to **Google OAuth → Authorized redirect URIs** as `https://<your-app>.vercel.app/api/auth/callback/google` (otherwise sign-in fails with `redirect_uri_mismatch`). Also add `https://<your-app>.vercel.app` to JavaScript origins.
+6. Add reviewers' emails to **OAuth consent screen → Test users** (the app is in External + Testing mode, so only allowlisted emails can sign in — natural gate to control demo access).
+7. Visit, sign in, share.
+
+### Why "Test users" is good for a case-study deploy
+
+Keeping the OAuth app in Testing mode means **only emails in the test-users allowlist can ever sign in**. That's a one-click way to:
+
+- Limit who can rack up your Gemini quota
+- Restrict access to specific reviewers
+- Avoid GA'ing the OAuth app (which would require Google verification)
 
 ### Required services (all free-tier)
 
 | Service | What for |
 | --- | --- |
 | Vercel | Hosting + edge middleware + serverless functions |
-| Supabase | Postgres (pooled at port 6543) |
+| Supabase | Postgres (pooled at port 6543, IPv4-proxied for serverless) |
 | Google Cloud Console | OAuth client for sign-in |
-| Google AI Studio | Gemini API key (free tier, 15 RPM Flash) |
-| (Optional) GitHub | PAT for the GitHub connector demo |
-| (Optional) Notion | Internal integration for the Notion connector demo |
+| Google AI Studio | Gemini API key (free tier: 15 RPM Flash, 1,500 RPD, 1M tokens/day) |
+| (Optional) GitHub | Fine-grained PAT for the GitHub connector demo |
+| (Optional) Notion | Internal integration token for the Notion connector demo |
+
+### Multi-user safety on a shared deploy
+
+Even though anyone in the test-users list can sign in, the app enforces strict per-user data isolation:
+
+- All API routes call `auth()` and filter every Drizzle query by `session.user.id`
+- Connections, custom skills, agents, threads, messages are all `userId`-scoped — there is no code path that returns another user's row
+- Connector credentials are AES-GCM encrypted with a server-only key; decrypted only inside the per-request agent runtime
+- The shared resources between users on a single deployment are: the Supabase storage tier, and the deployer's Gemini API key (which counts against the deployer's free-tier quota, not the signed-in user's)
 
 ---
 
