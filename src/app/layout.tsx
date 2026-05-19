@@ -10,9 +10,9 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Mini GPT — Build your own AI workspace",
+  title: "Mini GPT — AI Agent Builder",
   description:
-    "Create AI agents, connect them to GitHub, Slack, and more, and give them skills. Open source workspace.",
+    "Build your own AI agents. Connect them to GitHub, Notion, and more. Add skills built-in or via upload (Form / OpenAPI). Open source.",
 };
 
 export default function RootLayout({

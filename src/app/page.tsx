@@ -66,15 +66,15 @@ export default function HomePage() {
           Open source · Free to deploy
         </Badge>
         <h1 className="text-balance text-4xl font-semibold tracking-tight sm:text-6xl">
-          Your own AI workspace.{" "}
+          Build your own AI agents.{" "}
           <span className="bg-gradient-to-r from-primary via-primary/80 to-primary/50 bg-clip-text text-transparent">
-            Agents that actually do work.
+            Give them skills. Watch them work.
           </span>
         </h1>
         <p className="mx-auto mt-6 max-w-2xl text-balance text-lg text-muted-foreground">
-          Build ChatGPT-style agents, connect them to your GitHub, Slack, and other
-          tools, and give them skills like &quot;review this PR.&quot; All open source,
-          deployable on a free tier.
+          A ChatGPT-style agent builder. Configure an agent, connect it to GitHub,
+          Notion, and more, and upload custom skills via a form or OpenAPI spec —
+          all open source, deployable on a free tier.
         </p>
         <div className="mt-10 flex items-center justify-center gap-3">
           <Button

@@ -1,6 +1,6 @@
 # Mini GPT — Agent Builder
 
-> A self-hosted, ChatGPT-style workspace where users create AI agents, connect them to their tools (GitHub, Notion, …), give them skills (built-in or uploaded), and chat with them.
+> A self-hosted, ChatGPT-style agent builder where users create AI agents, connect them to their tools (GitHub, Notion, …), give them skills (built-in or uploaded), and chat with them.
 
 **Author:** Nitin Arora
 **Status:** Working prototype — case study
@@ -70,9 +70,9 @@ Both paths produce the same normalized internal representation, run through the 
 
 ### 4.1 Landing & Sign-in
 
-Public landing page → click **Sign in** → Google OAuth → first sign-in provisions a user row in Postgres → workspace appears.
+Public landing page → click **Sign in** → Google OAuth → first sign-in provisions a user row in Postgres → user lands inside the agent builder.
 
-### 4.2 The workspace
+### 4.2 The agent builder shell
 
 A ChatGPT-style left sidebar with:
 

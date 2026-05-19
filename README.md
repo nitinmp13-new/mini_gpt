@@ -1,6 +1,6 @@
-# Mini GPT — Build your own AI workspace
+# Mini GPT — AI Agent Builder
 
-A ChatGPT-style workspace where users sign in with Google, create AI agents, connect them to tools (GitHub, Slack, Gmail, Drive, Notion, Linear, Jira, Confluence, Teams), and give them skills (PR Reviewer, Code Search, Doc Q&A…). The agent can call its tools mid-chat — e.g. "Review https://github.com/owner/repo/pull/42" triggers the PR Reviewer skill, which fetches the diff via GitHub and streams a review back.
+A ChatGPT-style agent builder where users sign in with Google, build their own AI agents with custom instructions, connect them to tools (GitHub, Notion, Slack, Gmail, Drive, Linear, Jira, Confluence, Teams), and give them skills (PR Reviewer, Code Search, Notion Search, Doc Q&A…). The agent can call its tools mid-chat — e.g. "Review https://github.com/owner/repo/pull/42" triggers the PR Reviewer skill, which fetches the diff via GitHub and streams a review back.
 
 Built for an interview case study. Stack chosen so the whole thing deploys free on Vercel + Supabase + Gemini.
 
@@ -20,7 +20,7 @@ Built for an interview case study. Stack chosen so the whole thing deploys free 
 ## Demo flow
 
 1. Visit the deployed URL → click **Sign in** → continue with Google.
-2. Land in your workspace. Click **New agent**.
+2. Land in the agent builder. Click **New agent**.
 3. Walk the 5-step wizard: Basics → Instructions → Connectors → Skills → Review.
 4. Open **Connections** → click **Connect** on GitHub → paste a PAT (`repo` scope). Credentials are AES-encrypted before they hit the DB.
 5. Go back to your agent → click **New chat** → type:
