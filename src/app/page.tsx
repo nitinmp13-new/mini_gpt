@@ -44,11 +44,13 @@ export default function HomePage() {
         </div>
         <div className="flex items-center gap-3">
           <Link
-            href="https://github.com"
+            href="https://github.com/nitinmp13-new/mini_gpt"
             target="_blank"
-            className="text-sm text-muted-foreground hover:text-foreground"
+            rel="noreferrer"
+            className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground"
           >
             <Github className="h-4 w-4" />
+            <span className="hidden sm:inline">Source</span>
           </Link>
           <Button asChild size="sm">
             <Link href="/app">
@@ -87,7 +89,13 @@ export default function HomePage() {
             </Link>
           </Button>
           <Button asChild size="lg" variant="outline">
-            <Link href="#features">See how it works</Link>
+            <Link
+              href="https://github.com/nitinmp13-new/mini_gpt"
+              target="_blank"
+              rel="noreferrer"
+            >
+              <Github className="h-4 w-4" /> View on GitHub
+            </Link>
           </Button>
         </div>
       </section>
