@@ -9,7 +9,8 @@
     "lint": "next lint",
     "db:generate": "node --env-file=.env.local node_modules/drizzle-kit/bin.cjs generate",
     "db:push": "node --env-file=.env.local node_modules/drizzle-kit/bin.cjs push",
-    "db:studio": "node --env-file=.env.local node_modules/drizzle-kit/bin.cjs studio"
+    "db:studio": "node --env-file=.env.local node_modules/drizzle-kit/bin.cjs studio",
+    "docs:pdf": "node md_to_html.mjs DESIGN.md /tmp/DESIGN.html && /Applications/Google\\ Chrome.app/Contents/MacOS/Google\\ Chrome --headless --disable-gpu --no-margins --no-pdf-header-footer --print-to-pdf=DESIGN.pdf file:///tmp/DESIGN.html"
   },
   "dependencies": {
     "@auth/drizzle-adapter": "^1.7.4",
